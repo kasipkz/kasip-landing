@@ -68,52 +68,7 @@
     <p class="small">KASIP.KZ · Кәсібіңді интернетке шығар</p>
   </main>
 <!-- TUGAN ӘМБЕБАП САТУШЫ - ТҮЗЕТІЛГЕН ТОЛЫҚ КОД -->
-<div id="tugan-btn" onclick="tuganOpen()">💬 Нұр - Сатушы</div>
-<div id="tugan-chat" style="display:none">
-  <div id="tugan-head">🟢 Нұр - Сатушы <span onclick="tuganClose()" style="float:right;cursor:pointer">✖</span></div>
-  <div id="tugan-msgs"></div>
-  <div id="tugan-box"><input id="tugan-inp" placeholder="Жазыңыз..."><button onclick="tuganSend()">➤</button></div>
-</div>
-
-<style>
-#tugan-btn{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff !important;padding:12px 18px;border-radius:30px;cursor:pointer;z-index:99999;font-family:sans-serif;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,.3)}
-#tugan-chat{position:fixed;bottom:20px;right:20px;width:330px;max-width:92vw;background:#fff !important;border-radius:15px;overflow:hidden;z-index:99999;box-shadow:0 0 15px rgba(0,0,0,.3);font-family:sans-serif;color:#222 !important}
-#tugan-head{background:#25D366 !important;color:#fff !important;padding:12px;font-weight:bold}
-#tugan-msgs{height:320px;overflow-y:auto;padding:10px;background:#fff !important}
-.tugan-msg{padding:9px 12px;border-radius:10px;margin:5px 0;max-width:88%;font-size:14px;color:#222 !important;line-height:1.4}
-.tugan-me{background:#DCF8C6 !important;color:#222 !important;margin-left:auto}
-.tugan-bot{background:#EDEDED !important;color:#222 !important}
-#tugan-box{display:flex;padding:8px;background:#fff !important}
-#tugan-inp{flex:1;padding:9px;border-radius:20px;border:1px solid #ccc;outline:none;color:#222 !important;background:#fff !important}
-#tugan-box button{border:none;background:#25D366 !important;color:#fff !important;border-radius:50%;width:38px;height:38px;margin-left:5px;cursor:pointer}
-</style>
-
-<script>
-let tuganStep=0, tuganType="";
-let tuganKaspi = "+7 708 241 88 36";
-let tuganSite = location.href.toLowerCase();
-let tuganSiteName = "TUGAN";
-if(tuganSite.includes("shak")||tuganSite.includes("tugan")||tuganSite.includes("toy")) tuganSiteName="Шақырту";
-if(tuganSite.includes("taxi")||tuganSite.includes("taksi")) tuganSiteName="Такси";
-if(tuganSite.includes("biz")||tuganSite.includes("kaspi")||tuganSite.includes("kasip")||tuganSite.includes("kasip-land")) tuganSiteName="Бизнес";
-if(tuganSite.includes("tuys")||tuganSite.includes("tuis")) tuganSiteName="Туыстар желісі";
-
-function tuganOpen(){ document.getElementById('tugan-chat').style.display='block'; document.getElementById('tugan-btn').style.display='none'; }
-function tuganClose(){ document.getElementById('tugan-chat').style.display='none'; document.getElementById('tugan-btn').style.display='block'; }
-function tuganAdd(t,who){
-  let d=document.createElement('div'); d.className='tugan-msg '+who; d.innerText=t;
-  document.getElementById('tugan-msgs').appendChild(d);
-  document.getElementById('tugan-msgs').scrollTop=9999;
-}
-setTimeout(()=>{
-  tuganAdd("Сәлеметсіз бе! 😊 Мен Нұрмын, "+tuganSiteName+" сайтының сатушысымын.", "tugan-bot");
-  setTimeout(()=>{ tuganAdd("Қайсысы керек? 1-Шақырту 5000тг, 2-Бизнес 20000тг, 3-Такси 15000тг, 4-Туыстар тегін", "tugan-bot") },700);
-},800);
-
-function tuganSend(){
-  let inp=document.getElementById('tugan-inp'); let v=inp.value; if(!v) return;
-  tuganAdd(v,"tugan-me"); inp.value="";
-  setTimeout(()=>{ tuganReply(v.toLowerCase()) },500);
+tuganReply(v.toLowerCase()) },500);
 }
 function tuganReply(v){
   if(tuganStep==0){
