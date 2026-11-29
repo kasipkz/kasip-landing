@@ -67,7 +67,7 @@
     </a>
     <p class="small">KASIP.KZ · Кәсібіңді интернетке шығар</p>
   </main>
-<!-- TUGAN ӘМБЕБАП САТУШЫ - ТҮЗЕТІЛГЕН -->
+<!-- TUGAN ӘМБЕБАП САТУШЫ - ТҮЗЕТІЛГЕН ТОЛЫҚ КОД -->
 <div id="tugan-btn" onclick="tuganOpen()">💬 Нұр - Сатушы</div>
 <div id="tugan-chat" style="display:none">
   <div id="tugan-head">🟢 Нұр - Сатушы <span onclick="tuganClose()" style="float:right;cursor:pointer">✖</span></div>
@@ -95,7 +95,7 @@ let tuganSite = location.href.toLowerCase();
 let tuganSiteName = "TUGAN";
 if(tuganSite.includes("shak")||tuganSite.includes("tugan")||tuganSite.includes("toy")) tuganSiteName="Шақырту";
 if(tuganSite.includes("taxi")||tuganSite.includes("taksi")) tuganSiteName="Такси";
-if(tuganSite.includes("biz")||tuganSite.includes("kaspi")) tuganSiteName="Бизнес";
+if(tuganSite.includes("biz")||tuganSite.includes("kaspi")||tuganSite.includes("kasip")||tuganSite.includes("kasip-land")) tuganSiteName="Бизнес";
 if(tuganSite.includes("tuys")||tuganSite.includes("tuis")) tuganSiteName="Туыстар желісі";
 
 function tuganOpen(){ document.getElementById('tugan-chat').style.display='block'; document.getElementById('tugan-btn').style.display='none'; }
